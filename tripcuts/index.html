@@ -30,6 +30,7 @@
   .cta.pink { background: var(--pink); color: #fff; box-shadow: 0 10px 24px rgba(240,80,122,.28); }
   .cta.line { border: 1.5px solid var(--line); color: var(--ink); margin-top: 10px; }
   .cta small { font-weight: 600; font-size: 12px; color: var(--sub); margin-left: 6px; }
+  .cta-note { text-align: center; font-size: 12.5px; color: var(--sub); margin-top: 10px; }
   /* 문제: 사진 더미 */
   .pile { position: relative; height: 210px; margin-top: 22px; background: var(--soft); border-radius: 22px; overflow: hidden; }
   .pile img { position: absolute; width: 74px; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 14px rgba(0,0,0,.18); border: 3px solid #fff; }
@@ -72,10 +73,13 @@
   .beta b { font-size: 16px; display: block; }
   .beta p { font-size: 13.5px; color: #6B5A60; margin: 5px 0 12px; line-height: 1.5; }
   .beta a { display: inline-block; background: #fff; color: var(--pink); border-radius: 999px; padding: 10px 16px; font-weight: 800; font-size: 14px; text-decoration: none; }
+  .beta a + a { margin-left: 8px; }
   footer { margin-top: 36px; font-size: 12px; color: var(--sub); text-align: center; line-height: 1.8; }
   footer a { color: var(--sub); }
-  .share { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 22px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(to top, #fff 70%, rgba(255,255,255,0)); }
-  .share button { display: block; width: 100%; max-width: 436px; margin: 0 auto; height: 56px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 800; font-size: 16px; font-family: inherit; cursor: pointer; }
+  footer button { background: none; border: 0; padding: 0; font: inherit; color: var(--sub); text-decoration: underline; cursor: pointer; }
+  .share { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 22px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(to top, #fff 70%, rgba(255,255,255,0)); transition: opacity .25s ease, transform .25s ease; }
+  .share.off { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  .share a { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 436px; margin: 0 auto; height: 56px; border-radius: 999px; background: var(--pink); color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; }
   .toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: rgba(22,24,27,.92); color: #fff; font-size: 13.5px; padding: 11px 16px; border-radius: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.on { opacity: 1; }
 </style>
@@ -89,8 +93,9 @@
     <h1>여행 다녀와서 찍은 사진 수백 장,<br>열면 바로 네컷으로</h1>
     <p class="lead">고르지 않아도 돼요. 여행마다 가장 빛나는 순간을 앱이 알아서 골라 드려요.</p>
     <div class="pills"><span>🔒 사진은 폰 밖으로 안 나가요</span><span>광고 없음</span><span>결제 없이도 충분해요</span></div>
-    <a class="cta pink" id="android" href="https://play.google.com/store/apps/details?id=com.hyosang.tripcuts">무료로 시작하기</a>
+    <a class="cta pink" id="android" href="https://play.google.com/store/apps/details?id=com.hyosang.tripcuts">내 여행 네컷 무료로 받기</a>
     <a class="cta line" id="ios" href="https://apps.apple.com/kr/app/id6834661311">App Store</a>
+    <p class="cta-note" id="ctaNote">회원가입 없이 · 열면 1분 안에 첫 네컷</p>
   </section>
 
   <!-- 온보딩 ① 문제: 잃기 싫다 -->
@@ -140,7 +145,7 @@
   <section>
     <div class="eyebrow">궁금한 것</div>
     <div class="faq">
-      <details open><summary>제 사진이 어디로 올라가나요?</summary><p>아무 데도 안 올라가요. 사진 분석은 모두 내 폰 안에서만 하고, 서버로 보내지 않아요. (안드로이드 앱은 인터넷 권한 자체가 없어요)</p></details>
+      <details open><summary>제 사진이 어디로 올라가나요?</summary><p>아무 데도 안 올라가요. 사진 분석은 모두 내 폰 안에서만 하고, 서버로 보내지 않아요.</p></details>
       <details><summary>정말 무료예요?</summary><p>네. 여행을 찾아 네컷으로 만들고, 다시 뽑고, 저장하고 공유하는 건 평생 무료예요. 광고도 없어요.</p></details>
       <details><summary>폰에 따로 설정할 게 있나요?</summary><p>없어요. 설치하고 사진 접근만 허용하면 끝. 안드로이드 8.0 이상, iOS 17 이상에서 돼요.</p></details>
       <details><summary>사진이 많으면 오래 걸리지 않나요?</summary><p>최근 여행부터 먼저 만들어 보여 드려요. 나머지는 뒤에서 조용히 정리해요.</p></details>
@@ -150,44 +155,66 @@
   </section>
 
   <div class="beta">
-    <b>먼저 써 보실래요?</b>
-    <p>출시 전 베타 테스터를 모집하고 있어요. 써 보고 솔직한 의견을 들려주세요.</p>
-    <a id="betaLink" href="https://forms.gle/cpKPBcwCxcVed7Gk7" target="_blank" rel="noopener">베타 신청하기 →</a>
+    <b>갤러리에서 잠자는 그 여행, 지금 네컷으로 깨워 보세요</b>
+    <p>설치하고 사진 접근만 허용하면, 최근 여행부터 바로 네컷이 와 있어요.</p>
+    <a id="installAndroid" href="https://play.google.com/store/apps/details?id=com.hyosang.tripcuts">Google Play →</a><a id="installIos" href="https://apps.apple.com/kr/app/id6834661311">App Store →</a>
   </div>
 
   <footer>
     회사 다니며 밤에 조금씩 만드는 여행 기록 앱<br>
-    <a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · 문의 <a href="mailto:twincouplefamily@gmail.com">twincouplefamily@gmail.com</a>
+    <a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · 문의 <a href="mailto:twincouplefamily@gmail.com">twincouplefamily@gmail.com</a><br>
+    <button id="shareBtn" type="button">친구에게 공유하기</button>
   </footer>
 </div>
 
-<div class="share"><button id="shareBtn">친구에게 공유하기</button></div>
+<div class="share" id="installBar"><a id="barInstall" href="https://play.google.com/store/apps/details?id=com.hyosang.tripcuts">무료로 내 여행 네컷 받기</a></div>
 <div class="toast" id="toast">주소를 복사했어요</div>
 
 <script>
-  // 스토어·베타 주소는 출시 단계에 맞춰 여기만 바꾼다
+  // 스토어 주소는 출시 단계에 맞춰 여기만 바꾼다
   const LINKS = {
     android: 'https://play.google.com/store/apps/details?id=com.hyosang.tripcuts',
     ios: 'https://apps.apple.com/kr/app/id6834661311',
-    beta: 'https://forms.gle/cpKPBcwCxcVed7Gk7',      // 베타 신청 폼 주소
   };
-  // 기기에 맞춰 히어로 버튼을 채운다 (iPadOS 는 Macintosh+maxTouchPoints 로 판정)
+  // 기기에 맞춰 히어로·설치 버튼을 채운다 (iPadOS 는 Macintosh+maxTouchPoints 로 판정)
   const ua = navigator.userAgent;
   const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/.test(ua);
   const androidBtn = document.getElementById('android');
   const iosBtn = document.getElementById('ios');
+  const note = document.getElementById('ctaNote');
+  const installAndroid = document.getElementById('installAndroid');
+  const installIos = document.getElementById('installIos');
+  const bar = document.getElementById('installBar');
+  const barLink = document.getElementById('barInstall');
   if (isIOS) {
-    androidBtn.href = LINKS.ios;      // 아이폰·아이패드: 무료로 시작하기 → App Store
+    androidBtn.href = LINKS.ios;      // 아이폰·아이패드: 히어로 핑크 버튼 → App Store
     iosBtn.remove();
+    installAndroid.href = LINKS.ios;  // 설치 블록도 버튼 하나만 남긴다
+    installAndroid.textContent = '내 여행 네컷 무료로 받기 →';
+    installIos.remove();
+    barLink.href = LINKS.ios;
+    note.textContent = '회원가입 없이 · 열면 1분 안에 첫 네컷 · App Store';
   } else if (isAndroid) {
-    androidBtn.href = LINKS.android;  // 안드로이드: 무료로 시작하기 → Google Play
+    androidBtn.href = LINKS.android;  // 안드로이드: 히어로 핑크 버튼 → Google Play
     iosBtn.remove();
+    installAndroid.href = LINKS.android;
+    installAndroid.textContent = '내 여행 네컷 무료로 받기 →';
+    installIos.remove();
+    barLink.href = LINKS.android;
+    note.textContent = '회원가입 없이 · 열면 1분 안에 첫 네컷 · Google Play';
   } else {
     androidBtn.textContent = 'Google Play에서 받기';
     iosBtn.textContent = 'App Store에서 받기';
+    bar.style.display = 'none';       // PC 는 히어로에 두 버튼이 있으므로 고정 바 숨김
   }
-  if (LINKS.beta) document.getElementById('betaLink').href = LINKS.beta;
+  // 히어로 버튼이 화면에 보이는 동안엔 고정 바를 숨기고, 화면 밖으로 나가면 보여준다
+  if ((isIOS || isAndroid) && 'IntersectionObserver' in window) {
+    bar.classList.add('off');
+    new IntersectionObserver(entries => {
+      bar.classList.toggle('off', entries[0].isIntersecting);
+    }).observe(androidBtn);
+  }
 
   // 문제 장면: 흩어진 사진 더미
   const pile = document.getElementById('pile');
