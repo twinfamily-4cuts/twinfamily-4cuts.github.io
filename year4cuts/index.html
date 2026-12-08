@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>올해네컷 — 1년 치 사진 속 가장 빛난 순간, 네컷으로</title>
-<meta name="description" content="고르지 않아도, 올해가 네컷으로. 사계절·열두 달·테마별로 올 한 해를 결산해요. 사진은 폰 밖으로 나가지 않아요.">
-<meta property="og:title" content="올해네컷 — 올 한 해 하이라이트, 네컷으로 결산">
-<meta property="og:description" content="고르지 않아도, 올해가 네컷으로. 광고도, 서버도 없어요.">
+<title>올해네컷 — 올해 찍은 사진, 가장 빛난 네 장은?</title>
+<meta name="description" content="고르지 않아도 1분 안에 올해 하이라이트 네컷. 하이라이트·열두 달·테마별로 올 한 해를 결산해요. 사진은 폰 밖으로 안 나가요.">
+<meta property="og:title" content="올해네컷 — 올해 찍은 사진, 가장 빛난 네 장은?">
+<meta property="og:description" content="고르지 않아도 1분 안에 올해 하이라이트 네컷. 사진은 폰 밖으로 안 나가요.">
 <meta property="og:image" content="https://twinfamily-4cuts.github.io/year4cuts/img/og.png">
 <meta property="og:url" content="https://twinfamily-4cuts.github.io/year4cuts/">
 <meta property="og:type" content="website">
@@ -14,101 +14,254 @@
 <style>
   :root { --ink: #16181B; --sub: #8E9196; --line: #ECECEC; --soft: #F5F5F6; --pink: #F0507A; --violet: #8B5CF6; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  [hidden] { display: none !important; }
   body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: #fff; }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 0 22px 40px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 22px 120px; }
   header { display: flex; align-items: center; gap: 10px; padding: 18px 0 6px; }
   header img { width: 34px; height: 34px; border-radius: 9px; }
   header b { font-size: 18px; font-weight: 900; letter-spacing: -0.5px; }
-  h1 { font-size: 30px; line-height: 1.32; font-weight: 900; letter-spacing: -1px; margin-top: 18px; }
-  .lead { color: var(--sub); font-size: 15.5px; line-height: 1.6; margin-top: 10px; }
-  .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+  section { padding-top: 44px; }
+  .eyebrow { font-size: 13px; font-weight: 800; color: var(--pink); letter-spacing: .5px; }
+  h1 { font-size: 30px; line-height: 1.32; font-weight: 900; letter-spacing: -1px; margin-top: 10px; }
+  h2 { font-size: 24px; line-height: 1.35; font-weight: 900; letter-spacing: -0.8px; margin-top: 8px; }
+  .lead { color: var(--sub); font-size: 15.5px; line-height: 1.6; margin-top: 12px; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
   .pills span { font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 999px; background: var(--soft); }
-  .cta { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 999px; font-weight: 800; font-size: 15.5px; text-decoration: none; margin-top: 16px; }
+  .cta { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 999px; font-weight: 800; font-size: 15.5px; text-decoration: none; margin-top: 18px; }
   .cta.pink { background: var(--pink); color: #fff; box-shadow: 0 10px 24px rgba(240,80,122,.28); }
   .cta.line { border: 1.5px solid var(--line); color: var(--ink); margin-top: 10px; }
-  .cta small { font-weight: 600; font-size: 12px; color: var(--sub); margin-left: 6px; }
-  /* 화면 세 장: 가로 스크롤 캐러셀 */
+  .cta-note { text-align: center; font-size: 12.5px; color: var(--sub); margin-top: 10px; }
+  /* 스크린샷 캐러셀: 가로 스크롤 */
   .shots { display: flex; gap: 12px; margin: 26px -22px 0; padding: 4px 22px 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .shots::-webkit-scrollbar { display: none; }
   .shots figure { flex: 0 0 auto; width: 60vw; max-width: 220px; scroll-snap-align: center; }
   .shots img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 16px 34px rgba(0,0,0,.10); }
-  .shots figcaption { margin-top: 8px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--sub); }
-  /* 기능 3줄 */
-  .points { margin-top: 22px; display: grid; gap: 8px; }
-  .points div { font-size: 15px; line-height: 1.5; font-weight: 600; padding: 12px 15px; background: var(--soft); border-radius: 14px; }
-  .note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--sub); text-align: center; }
-  footer { margin-top: 28px; font-size: 12px; color: var(--sub); text-align: center; line-height: 1.8; }
+  /* 문제: 사진 더미 */
+  .pile { position: relative; height: 210px; margin-top: 22px; background: var(--soft); border-radius: 22px; overflow: hidden; }
+  .pile img { position: absolute; width: 74px; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 14px rgba(0,0,0,.18); border: 3px solid #fff; }
+  .pile .badge { position: absolute; left: 14px; bottom: 14px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 800; padding: 8px 12px; border-radius: 999px; }
+  /* 해결: 숫자 공개 카드 */
+  .stat { margin-top: 22px; }
+  .stat .panel { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px 20px 20px; text-align: center; box-shadow: 0 16px 34px rgba(0,0,0,.10); }
+  .stat .panel small { display: block; font-size: 12.5px; font-weight: 700; color: var(--sub); }
+  .stat .panel .num { font-size: 42px; font-weight: 900; letter-spacing: -1.5px; margin-top: 4px; }
+  .stat .panel .num i { font-style: normal; font-size: 17px; font-weight: 800; color: var(--sub); margin-left: 3px; letter-spacing: 0; }
+  .stat .panel .when { font-size: 13.5px; color: var(--sub); margin-top: 6px; }
+  .stat .panel .chip { display: inline-block; margin-top: 14px; font-size: 12.5px; font-weight: 800; padding: 8px 13px; border-radius: 999px; background: var(--soft); }
+  /* 혜택: 단톡방 */
+  .chat { margin-top: 22px; background: #B2C7DA; border-radius: 22px; padding: 16px; }
+  .chat .room { font-size: 12px; font-weight: 800; color: #3B4A58; margin-bottom: 10px; }
+  .chat .me { display: flex; justify-content: flex-end; }
+  .chat .me img { display: block; width: 124px; border-radius: 10px; border: 4px solid #FEE500; box-shadow: 0 10px 20px rgba(0,0,0,.15); }
+  .chat .msg { display: flex; gap: 8px; margin-top: 10px; align-items: flex-start; }
+  .chat .msg i { width: 30px; height: 30px; border-radius: 11px; flex-shrink: 0; }
+  .chat .msg span { background: #fff; padding: 8px 11px; border-radius: 4px 14px 14px 14px; font-size: 13.5px; }
+  .for { margin-top: 16px; display: grid; gap: 8px; }
+  .for div { display: flex; gap: 10px; align-items: center; font-size: 15px; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 16px; }
+  .for div em { font-style: normal; font-size: 20px; }
+  .faq { margin-top: 16px; display: grid; gap: 10px; }
+  .faq details { background: var(--soft); border-radius: 16px; padding: 14px 16px; }
+  .faq summary { font-weight: 800; font-size: 15px; cursor: pointer; list-style: none; }
+  .faq summary::after { content: '＋'; float: right; color: var(--sub); }
+  .faq details[open] summary::after { content: '－'; }
+  .faq p { font-size: 14px; color: #555; line-height: 1.6; margin-top: 8px; }
+  .beta { margin-top: 26px; background: #FFF1F5; border-radius: 20px; padding: 18px; }
+  .beta b { font-size: 16px; display: block; }
+  .beta p { font-size: 13.5px; color: #6B5A60; margin: 5px 0 12px; line-height: 1.5; }
+  .beta a { display: inline-block; background: #fff; color: var(--pink); border-radius: 999px; padding: 10px 16px; font-weight: 800; font-size: 14px; text-decoration: none; }
+  .beta a + a { margin-left: 8px; }
+  /* 공유 버튼 */
+  .tell { margin-top: 30px; display: flex; justify-content: center; }
+  .tell button { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; font: inherit; font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer; }
+  footer { margin-top: 36px; font-size: 12px; color: var(--sub); text-align: center; line-height: 1.8; }
   footer a { color: var(--sub); }
+  .share { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 22px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(to top, #fff 70%, rgba(255,255,255,0)); transition: opacity .25s ease, transform .25s ease; }
+  .share.off { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  .share a { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 436px; margin: 0 auto; height: 56px; border-radius: 999px; background: var(--pink); color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; }
+  .toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: rgba(22,24,27,.92); color: #fff; font-size: 13.5px; padding: 11px 16px; border-radius: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header><img src="img/icon.png" alt=""><b>올해네컷</b></header>
 
-  <h1>1년 치 사진 속<br>가장 빛난 순간, 네컷으로</h1>
-  <p class="lead">고르지 않아도, 올해가 네컷으로.</p>
-  <div class="pills"><span>🔒 사진은 폰 밖으로 안 나가요</span><span>서버·로그인 없음</span></div>
-  <!-- 버튼은 아래 스크립트가 기기(안드로이드·아이폰·그 밖)와 출시 단계(LINKS)에 맞춰 채운다 -->
-  <div id="ctas"><a class="cta pink" href="https://forms.gle/bKaRi3YmqS2c777r5" target="_blank" rel="noopener">출시 알림 받기</a></div>
-  <p class="note" id="note" hidden></p>
+  <!-- 핵심 헤드라인 + 즉시 반박 제거 -->
+  <section style="padding-top: 26px">
+    <h1>올해 찍은 사진 수천 장,<br>가장 빛난 네 장은?</h1>
+    <p class="lead">고르지 않아도 돼요. 열면 1분 안에 올해 하이라이트 네컷이 와 있어요.</p>
+    <div class="pills"><span>🔒 사진은 폰 밖으로 안 나가요</span><span>회원가입 없음</span><span>네컷·공유는 무료</span></div>
+    <!-- 버튼은 아래 스크립트가 기기(안드로이드·아이폰·그 밖)와 출시 단계(LINKS)에 맞춰 채운다 -->
+    <a class="cta pink" id="android" href="https://forms.gle/bKaRi3YmqS2c777r5" target="_blank" rel="noopener">출시 알림 받기</a>
+    <a class="cta line" id="ios" href="https://forms.gle/bKaRi3YmqS2c777r5" target="_blank" rel="noopener">아이폰 출시 알림 받기</a>
+    <p class="cta-note" id="ctaNote">회원가입 없이 · 열면 1분 안에 첫 네컷</p>
+  </section>
 
-  <!-- 화면 세 장: 가로 스크롤( scroll-snap ) 캐러셀 -->
+  <!-- 스크린샷 캐러셀: 가로 스크롤( scroll-snap ), 문구는 이미지 안에 -->
   <div class="shots">
-    <figure><img src="img/home.webp" alt="올해네컷 홈 화면 — 봄·여름·가을·겨울로 골라진 네컷 카드" width="720" height="1280"><figcaption>네컷</figcaption></figure>
-    <figure><img src="img/months.webp" alt="올해네컷 열두 달 화면 — 1월부터 12월까지 한 장씩 고른 사진" width="720" height="1280"><figcaption>열두 달</figcaption></figure>
-    <figure><img src="img/share.webp" alt="올해네컷 공유 화면 — 모양·바탕·캡션 고르기" width="720" height="1280"><figcaption>공유</figcaption></figure>
+    <figure><img src="img/shot-1.webp" width="540" height="1080" alt="올 한 해 하이라이트를 한눈에 요약한 네컷 카드"></figure>
+    <figure><img src="img/shot-2.webp" width="540" height="1080" alt="1년 치 갤러리 사진을 내 폰 안에서 훑는 화면"></figure>
+    <figure><img src="img/shot-3.webp" width="540" height="1080" alt="앱을 열면 자동으로 골라진 올해 하이라이트 네컷"></figure>
+    <figure><img src="img/shot-4.webp" width="540" height="1080" alt="달마다 한 장씩 고른 열두 달 보드"></figure>
+    <figure><img src="img/shot-5.webp" width="540" height="1080" alt="함께한 사람·다녀온 곳·맛있었던 것 테마 보드"></figure>
+    <figure><img src="img/shot-6.webp" width="540" height="1080" alt="크리스마스·눈 오는 밤 배경으로 꾸민 공유 화면"></figure>
   </div>
 
-  <!-- 기능 3줄 -->
-  <div class="points">
-    <div>사계절 네컷 — 계절마다 가장 좋은 한 장</div>
-    <div>열두 달·함께한 사람·다녀온 곳·맛있었던 것</div>
-    <div>마음에 안 들면 ↻ 다시 뽑기</div>
+  <!-- 온보딩 ① 문제: 미정리 사진 더미 -->
+  <section>
+    <div class="eyebrow">이런 적 있죠?</div>
+    <h2>연말마다 '올해 결산' 올리려다<br>사진 고르다 포기</h2>
+    <p class="lead">1년 치 갤러리를 거꾸로 넘기다 보면 30분이 훌쩍. 그렇게 올해도 그냥 지나가요.</p>
+    <div class="pile" id="pile"><div class="badge">📷 올해 사진 3,000+장 미정리</div></div>
+  </section>
+
+  <!-- 온보딩 ② 해결: 숫자 공개 -->
+  <section>
+    <div class="eyebrow">올해네컷이 대신 해요</div>
+    <h2>열면 바로,<br>올해가 네컷으로</h2>
+    <p class="lead">올해 찍은 사진 수와 가장 많이 찍은 달부터 보여 드리고, 그중 가장 빛난 네 장을 골라요. 흐린 사진·스크린샷은 빼고, 얼굴이 잘 나온 사진과 예쁜 풍경만. 마음에 안 들면 다시 뽑기 무제한.</p>
+    <div class="stat">
+      <div class="panel">
+        <small>2026년에 찍은 사진</small>
+        <div class="num">12,135<i>장</i></div>
+        <div class="when">가장 많이 찍은 달 · 2월</div>
+        <span class="chip">📸 하루 평균 35장</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 온보딩 ③ 혜택: 단톡방 공유 -->
+  <section>
+    <div class="eyebrow">그리고</div>
+    <h2>단톡방·스토리에<br>올해를 자랑해요</h2>
+    <p class="lead">크리스마스·눈 오는 밤 배경을 골라 인스타·카톡 크기로 바로 공유해요.</p>
+    <div class="chat">
+      <div class="room">💬 고등학교 친구들</div>
+      <div class="me"><img src="img/shot-3.webp" alt="단톡방에 공유한 올해 하이라이트 네컷"></div>
+      <div class="msg"><i style="background:#F6C1B5"></i><span>와 올해 이렇게 보냈구나 🥹</span></div>
+      <div class="msg"><i style="background:#BCD4F1"></i><span>우리도 같이 만들자!</span></div>
+    </div>
+  </section>
+
+  <!-- 이런 분께 추천 -->
+  <section>
+    <div class="eyebrow">이런 분께 추천해요</div>
+    <div class="for">
+      <div><em>📸</em>연말에 '올해 결산'을 올리고 싶은데 고르는 게 귀찮은 분</div>
+      <div><em>👶</em>아이 사진이 1년에 수천 장 쌓이는 엄마·아빠</div>
+      <div><em>💑</em>둘이 보낸 1년을 한 장으로 남기고 싶은 커플</div>
+      <div><em>🗓️</em>달마다 한 장씩, 1년 기록을 남기고 싶은 분</div>
+    </div>
+  </section>
+
+  <!-- 반박 제거 FAQ -->
+  <section>
+    <div class="eyebrow">궁금한 것</div>
+    <div class="faq">
+      <details open><summary>제 사진이 어디로 올라가나요?</summary><p>아무 데도 안 올라가요. 사진 분석은 모두 내 폰 안에서만 하고, 서버로 보내지 않아요.</p></details>
+      <details><summary>무료예요?</summary><p>네. 올해 하이라이트 네컷, 다시 뽑기, 저장·공유는 무료예요. 열두 달·테마 보드처럼 더 많은 보드는 앱 안에서 열 수 있어요.</p></details>
+      <details><summary>사진이 많으면 오래 걸리지 않나요?</summary><p>먼저 일부만 보고 1분 안에 첫 네컷을 보여 드려요. 나머지는 뒤에서 더 좋은 사진을 찾아 채워요.</p></details>
+      <details><summary>아이폰도 되나요?</summary><p id="faqIos">아이폰 버전은 준비 중이에요. 위의 '출시 알림 받기'를 누르면 나오는 대로 알려 드려요.</p></details>
+    </div>
+  </section>
+
+  <div class="beta">
+    <b>올해가 가기 전에, 올해를 네컷으로</b>
+    <p>설치하고 사진 접근만 허용하면 1분 안에 첫 네컷이 와 있어요.</p>
+    <a id="installAndroid" href="https://forms.gle/bKaRi3YmqS2c777r5" target="_blank" rel="noopener">출시 알림 받기 →</a><a id="installIos" href="https://forms.gle/bKaRi3YmqS2c777r5" target="_blank" rel="noopener">아이폰 출시 알림 받기 →</a>
+  </div>
+
+  <div class="tell">
+    <button id="shareBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 11.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7.5"/></svg>친구에게 알려 주기</button>
   </div>
 
   <footer>
+    해마다 연말, 한 해를 돌아보게 만드는 작은 앱<br>
     <a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a> · 문의 <a href="mailto:twincouplefamily@gmail.com">twincouplefamily@gmail.com</a>
   </footer>
 </div>
 
+<div class="share" id="installBar"><a id="barInstall" href="https://forms.gle/bKaRi3YmqS2c777r5" target="_blank" rel="noopener">출시 알림 받기</a></div>
+<div class="toast" id="toast">주소를 복사했어요</div>
+
 <script>
-  // 출시 단계에 맞춰 여기 주소만 바꾼다. 비어 있는 값은 쓰지 않는다.
+  // 스토어 주소는 출시 단계에 맞춰 여기만 바꾼다
   const LINKS = {
-    android: '',   // Play 스토어 주소 — 정식 출시 후 채우면 안드로이드는 [Google Play에서 받기]
-    ios: '',       // App Store 주소 — 출시 후 채우면 아이폰은 [App Store에서 받기]
-    betaGroup: '', // 베타 테스터 Google 그룹 주소 — 채우면 안드로이드는 [그룹 가입] → [테스트 참여] 두 단계
-    betaPlay: 'https://play.google.com/apps/testing/com.hyosang.year4cuts', // Play 비공개 테스트 참여 주소
-    form: 'https://forms.gle/bKaRi3YmqS2c777r5', // 출시 알림·베타 신청 구글 폼
+    android: '', // Play 스토어 주소 — 정식 출시 후 채운다
+    ios: '',     // App Store 주소 — 정식 출시 후 채운다
+    form: 'https://forms.gle/bKaRi3YmqS2c777r5', // 출시 알림 구글 폼
   };
+  // 기기에 맞춰 히어로·설치 버튼을 채운다 (iPadOS 는 Macintosh+maxTouchPoints 로 판정)
   const ua = navigator.userAgent;
   const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/.test(ua);
-  const btn = (href, text, cls) => `<a class="cta ${cls}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
-  function androidButtons(cls, prefix) {
-    if (LINKS.android) return [btn(LINKS.android, prefix + 'Google Play에서 받기', cls)];
-    if (LINKS.betaGroup) return [
-      btn(LINKS.betaGroup, prefix + '① 베타 그룹 가입하기', cls),
-      btn(LINKS.betaPlay, prefix + '② 베타 테스트 참여하기', 'line'),
-    ];
-    return [btn(LINKS.form, prefix + '베타 테스트 신청하기', cls)];
-  }
-  function iosButtons(cls) {
-    if (LINKS.ios) return [btn(LINKS.ios, 'App Store에서 받기', cls)];
-    return [btn(LINKS.form, isIOS ? '출시 알림 받기' : '아이폰 출시 알림 받기', cls)];
-  }
-  let html = [], note = '';
-  if (isAndroid) {
-    html = androidButtons('pink', '');
-    if (!LINKS.android && LINKS.betaGroup) note = '그룹에 가입한 구글 계정으로 ②를 열어 주세요.';
-  } else if (isIOS) {
-    html = iosButtons('pink');
-    if (!LINKS.ios) note = '아이폰 버전은 준비 중이에요. 나오면 가장 먼저 알려 드릴게요.';
+  const androidBtn = document.getElementById('android');
+  const iosBtn = document.getElementById('ios');
+  const note = document.getElementById('ctaNote');
+  const installAndroid = document.getElementById('installAndroid');
+  const installIos = document.getElementById('installIos');
+  const bar = document.getElementById('installBar');
+  const barLink = document.getElementById('barInstall');
+  if (isIOS) {
+    // 아이폰·아이패드: 히어로 핑크 버튼 하나만 남긴다
+    androidBtn.href = LINKS.ios || LINKS.form;
+    androidBtn.textContent = LINKS.ios ? '내 올해 네컷 무료로 받기' : '아이폰 출시 알림 받기';
+    note.textContent = LINKS.ios ? '회원가입 없이 · 열면 1분 안에 첫 네컷 · App Store' : '아이폰 버전은 준비 중이에요. 나오면 가장 먼저 알려 드릴게요.';
+    iosBtn.remove();
+    installAndroid.href = LINKS.ios || LINKS.form;
+    installAndroid.textContent = LINKS.ios ? '내 올해 네컷 무료로 받기 →' : '아이폰 출시 알림 받기 →';
+    installIos.remove();
+    barLink.href = LINKS.ios || LINKS.form;
+    barLink.textContent = LINKS.ios ? '내 올해 네컷 무료로 받기' : '아이폰 출시 알림 받기';
+  } else if (isAndroid) {
+    // 안드로이드: 히어로 핑크 버튼 하나만 남긴다
+    androidBtn.href = LINKS.android || LINKS.form;
+    androidBtn.textContent = LINKS.android ? '내 올해 네컷 무료로 받기' : '출시 알림 받기';
+    note.textContent = LINKS.android ? '회원가입 없이 · 열면 1분 안에 첫 네컷 · Google Play' : '곧 Google Play에 나와요. 나오면 가장 먼저 알려 드릴게요.';
+    iosBtn.remove();
+    installAndroid.href = LINKS.android || LINKS.form;
+    installAndroid.textContent = LINKS.android ? '내 올해 네컷 무료로 받기 →' : '출시 알림 받기 →';
+    installIos.remove();
+    barLink.href = LINKS.android || LINKS.form;
+    barLink.textContent = LINKS.android ? '내 올해 네컷 무료로 받기' : '출시 알림 받기';
   } else {
-    html = androidButtons('pink', LINKS.android ? '' : '안드로이드 · ').concat(iosButtons('line'));
+    // PC: 두 버튼, 고정 바는 숨긴다
+    androidBtn.href = LINKS.android || LINKS.form;
+    androidBtn.textContent = LINKS.android ? 'Google Play에서 받기' : '안드로이드 출시 알림 받기';
+    iosBtn.href = LINKS.ios || LINKS.form;
+    iosBtn.textContent = LINKS.ios ? 'App Store에서 받기' : '아이폰 출시 알림 받기';
+    installAndroid.href = LINKS.android || LINKS.form;
+    installAndroid.textContent = LINKS.android ? 'Google Play에서 받기 →' : '안드로이드 출시 알림 받기 →';
+    installIos.href = LINKS.ios || LINKS.form;
+    installIos.textContent = LINKS.ios ? 'App Store에서 받기 →' : '아이폰 출시 알림 받기 →';
+    bar.style.display = 'none';       // PC 는 히어로에 두 버튼이 있으므로 고정 바 숨김
   }
-  document.getElementById('ctas').innerHTML = html.join('');
-  if (note) { const n = document.getElementById('note'); n.textContent = note; n.hidden = false; }
+  if (LINKS.ios) document.getElementById('faqIos').textContent = 'App Store에서 받을 수 있어요.';
+  // 히어로 버튼이 화면에 보이는 동안엔 고정 바를 숨기고, 화면 밖으로 나가면 보여준다
+  if ((isIOS || isAndroid) && 'IntersectionObserver' in window) {
+    bar.classList.add('off');
+    new IntersectionObserver(entries => {
+      bar.classList.toggle('off', entries[0].isIntersecting);
+    }).observe(androidBtn);
+  }
+
+  // 문제 장면: 흩어진 사진 더미 (트립네컷 일러스트 재사용)
+  const pile = document.getElementById('pile');
+  const imgs = ['sunset', 'ramen', 'friends', 'parasol', 'lake', 'road', 'city', 'latte', 'sunset', 'lake', 'ramen', 'road'];
+  imgs.forEach((n, i) => {
+    const el = document.createElement('img');
+    el.src = `../tripcuts/img/${n}.png`;
+    el.style.left = `${(i * 37 + 8) % 86}%`;
+    el.style.top = `${(i * 53 + 6) % 62}%`;
+    el.style.transform = `rotate(${((i * 29) % 40) - 20}deg)`;
+    pile.insertBefore(el, pile.firstChild);
+  });
+
+  const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); };
+  document.getElementById('shareBtn').addEventListener('click', async () => {
+    const data = { title: '올해네컷', text: '올해 찍은 사진, 가장 빛난 네 장은? 📸 #올해네컷', url: location.href };
+    if (navigator.share) { try { await navigator.share(data); } catch (_) {} }
+    else { try { await navigator.clipboard.writeText(location.href); toast('주소를 복사했어요'); } catch (_) { toast(location.href); } }
+  });
 </script>
 </body>
 </html>
