@@ -89,8 +89,8 @@
     <h1>여행 다녀와서 찍은 사진 수백 장,<br>열면 바로 네컷으로</h1>
     <p class="lead">고르지 않아도 돼요. 여행마다 가장 빛나는 순간을 앱이 알아서 골라 드려요.</p>
     <div class="pills"><span>🔒 사진은 폰 밖으로 안 나가요</span><span>광고 없음</span><span>결제 없이도 충분해요</span></div>
-    <a class="cta pink" id="android" href="#">무료로 시작하기</a>
-    <a class="cta line" id="ios" href="#">App Store<small>곧 출시</small></a>
+    <a class="cta pink" id="android" href="https://play.google.com/store/apps/details?id=com.hyosang.tripcuts">무료로 시작하기</a>
+    <a class="cta line" id="ios" href="https://apps.apple.com/kr/app/id6834661311">App Store</a>
   </section>
 
   <!-- 온보딩 ① 문제: 잃기 싫다 -->
@@ -168,11 +168,25 @@
   // 스토어·베타 주소는 출시 단계에 맞춰 여기만 바꾼다
   const LINKS = {
     android: 'https://play.google.com/store/apps/details?id=com.hyosang.tripcuts',
-    ios: '',       // App Store 출시 후
+    ios: 'https://apps.apple.com/kr/app/id6834661311',
     beta: 'https://forms.gle/cpKPBcwCxcVed7Gk7',      // 베타 신청 폼 주소
   };
-  if (LINKS.android) document.getElementById('android').href = LINKS.android;
-  if (LINKS.ios) { const a = document.getElementById('ios'); a.href = LINKS.ios; a.querySelector('small').remove(); }
+  // 기기에 맞춰 히어로 버튼을 채운다 (iPadOS 는 Macintosh+maxTouchPoints 로 판정)
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  const androidBtn = document.getElementById('android');
+  const iosBtn = document.getElementById('ios');
+  if (isIOS) {
+    androidBtn.href = LINKS.ios;      // 아이폰·아이패드: 무료로 시작하기 → App Store
+    iosBtn.remove();
+  } else if (isAndroid) {
+    androidBtn.href = LINKS.android;  // 안드로이드: 무료로 시작하기 → Google Play
+    iosBtn.remove();
+  } else {
+    androidBtn.textContent = 'Google Play에서 받기';
+    iosBtn.textContent = 'App Store에서 받기';
+  }
   if (LINKS.beta) document.getElementById('betaLink').href = LINKS.beta;
 
   // 문제 장면: 흩어진 사진 더미
