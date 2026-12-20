@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://twinfamily-4cuts.github.io/sitemap.xml
