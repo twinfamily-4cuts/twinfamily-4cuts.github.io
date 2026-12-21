@@ -10,5 +10,12 @@
 - 유료(Pro): 긴 여행 6·9컷, 사진 직접 바꾸기, 로고 없는 고화질.
 - 개인정보 처리방침: https://twinfamily-4cuts.github.io/tripcuts/privacy.html
 
+## 올해네컷 (Year4Cuts)
+- 소개: https://twinfamily-4cuts.github.io/year4cuts/
+- 1년 치 사진에서 가장 빛난 네 장을 골라 올해 하이라이트 네컷·열두 달 보드로 만드는 연말 결산 앱. 사진은 폰 밖으로 나가지 않음, 회원가입 없음.
+- 아이폰(iOS 18 이상): App Store https://apps.apple.com/kr/app/%EC%98%AC%ED%95%B4%EB%84%A4%EC%BB%B7-%EB%82%98%EC%9D%98-%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%9E%90%EB%8F%99-%EC%99%84%EC%84%B1/id6844418998
+- 안드로이드: 준비 중
+- 유료: 2026 결산권, 평생권(지난해 보기 등).
+
 ## 문의
 - twincouplefamily@gmail.com
